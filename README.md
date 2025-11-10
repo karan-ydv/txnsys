@@ -18,36 +18,43 @@ git clone <repository-url>
 cd txnsys
 ```
 
-### 2. Set up environment variables
-
-```bash
-cp env.example .env
-```
-
-Edit `.env` with your configuration (defaults work for local development).
-
-### 3. Run database migrations
+### 2. Set up the project
 
 ```bash
 make setup
 ```
+
+This will:
+- Create `.env` and `tests/.env.test` files from templates
+- Install Go dependencies
+- Create the databases (`txnsys` and `txnsys_test`)
+- Install goose (if not already installed)
+- Run database migrations
 
 Note: If goose is not installed, `make setup` will prompt you to install it.
 
-### 5. Install dependencies and run the application
+### 3. Run the application
 
 ```bash
-make setup
 make dev
 ```
 
 Or manually:
 ```bash
-go mod download
 go run cmd/txnys/main.go
 ```
 
 ## Development
+
+### Available Make Commands
+
+Run `make help` or `make` to see all available commands:
+
+- `make setup` - Install dependencies, create databases, and run migrations
+- `make dev` - Run the application in development mode
+- `make test` - Run tests
+- `make test-coverage` - Run tests with coverage report (generates `tests/coverage.html`)
+- `make build` - Build the application (outputs to `bin/txnys`)
 
 ### Running the application
 
@@ -58,7 +65,11 @@ make dev
 ### Running tests
 
 ```bash
+# Run tests
 make test
+
+# Run tests with coverage report
+make test-coverage
 ```
 
 ### Building
@@ -66,10 +77,9 @@ make test
 ```bash
 # Build the application
 make build
-
-# Build for production
-make build-prod
 ```
+
+The binary will be created at `bin/txnys`.
 
 ## Project Structure
 
