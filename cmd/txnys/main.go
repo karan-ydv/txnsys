@@ -3,16 +3,23 @@ package main
 import (
 	"log"
 
-	_ "txnsys/internal/config"
+	"txnsys/internal/db"
 	"txnsys/internal/server"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
-	router := server.BuildRouter()
-	srv := server.BuildHTTPServer(server.GetServerAddress(), router)
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("Error loading .env file")
+	}
+
+	db.InitDB()
+	srv := server.BuildHTTPServer(server.GetServerAddress(), server.BuildRouter())
 
 	log.Printf("Starting server on %s\n", srv.Addr)
-	err := srv.ListenAndServe()
+	err = srv.ListenAndServe()
 	if err != nil {
 		log.Fatalf("Failed to start server: %v", err)
 		return

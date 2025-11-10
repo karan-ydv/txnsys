@@ -19,6 +19,6 @@ CREATE TABLE transactions (
 -- +goose Down
 -- +goose StatementBegin
 SELECT 'down SQL query';
-DROP TYPE IF EXISTS transaction_status;
 DROP TABLE IF EXISTS transactions;
+DROP TYPE IF EXISTS transaction_status;
 -- +goose StatementEnd

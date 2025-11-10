@@ -15,15 +15,20 @@ import (
 
 var testServer *http.Server
 
-const migrationDir = "internal/db/migrations"
-
 func RunMigrationsUp() error {
 	sqlDB, err := db.GetDB().DB()
 	if err != nil {
 		return fmt.Errorf("failed to get sql db: %w", err)
 	}
 
-	if err := goose.Up(sqlDB, migrationDir); err != nil {
+	if err := goose.SetDialect("postgres"); err != nil {
+		return fmt.Errorf("failed to set goose dialect: %w", err)
+	}
+
+	// Set the embedded filesystem as the base for migrations
+	goose.SetBaseFS(db.Migrations)
+
+	if err := goose.Up(sqlDB, "migrations"); err != nil {
 		return fmt.Errorf("failed to run migrations up: %w", err)
 	}
 
@@ -40,7 +45,10 @@ func RunMigrationsDown() error {
 		return fmt.Errorf("failed to set goose dialect: %w", err)
 	}
 
-	if err := goose.DownTo(sqlDB, migrationDir, 0); err != nil {
+	// Set the embedded filesystem as the base for migrations
+	goose.SetBaseFS(db.Migrations)
+
+	if err := goose.DownTo(sqlDB, "migrations", 0); err != nil {
 		return fmt.Errorf("failed to run migrations down: %w", err)
 	}
 

@@ -13,7 +13,7 @@ import (
 var db *gorm.DB
 var err error
 
-func init() {
+func InitDB() {
 	log.Printf("initializing postgres db connection...")
 	dsn := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
 		os.Getenv("DB_HOST"),
