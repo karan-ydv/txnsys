@@ -56,7 +56,7 @@ dev:
 # Run tests
 test:
 	@echo "Running tests..."
-	@go test txnsys/tests
+	@cd tests && go test .
 
 # Run tests with coverage
 test-coverage:

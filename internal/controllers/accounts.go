@@ -30,7 +30,10 @@ func (ac *AccountsController) CreateAccount(ctx *gin.Context) {
 		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-	ctx.JSON(http.StatusCreated, account)
+	ctx.JSON(http.StatusCreated, dto.GetAccountResponse{
+		AccountId: account.ID,
+		Balance:   account.Balance,
+	})
 }
 
 func (ac *AccountsController) GetAccount(ctx *gin.Context) {
