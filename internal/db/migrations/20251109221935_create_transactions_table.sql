@@ -12,7 +12,8 @@ CREATE TABLE transactions (
   status transaction_status NOT NULL DEFAULT 'pending',
   description TEXT NOT NULL DEFAULT '',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT check_different_accounts CHECK (source_account_id != destination_account_id)
 )
 -- +goose StatementEnd
 

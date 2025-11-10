@@ -1,4 +1,4 @@
-.PHONY: help setup dev test build
+.PHONY: help setup dev test test-coverage build
 
 # Default target
 help:
@@ -6,6 +6,7 @@ help:
 	@echo "  make setup          - Install dependencies and set up the project"
 	@echo "  make dev            - Run the application in development mode"
 	@echo "  make test           - Run tests"
+	@echo "  make test-coverage  - Run tests with coverage report"
 	@echo "  make build          - Build the application"
 
 # Setup project
@@ -13,7 +14,8 @@ setup:
 	@echo "Setting up project..."
 	@if [ ! -f .env ]; then \
 		cp env.example .env; \
-		echo "Created .env file from env.example"; \
+		cp env.test.example tests/.env.test; \
+		echo "Created .env and tests/.env.test files from env.example and env.test.example"; \
 	fi
 	@go mod download
 	@go mod tidy
@@ -24,6 +26,14 @@ setup:
 		echo "Database 'txnsys' created successfully!"; \
 	else \
 		echo "Database 'txnsys' already exists."; \
+	fi
+	@echo "Checking if database 'txnsys_test' exists..."
+	@if ! psql -U postgres -lqt | grep -qw txnsys_test; then \
+		echo "Database 'txnsys_test' does not exist. Creating..."; \
+		createdb -U postgres txnsys_test; \
+		echo "Database 'txnsys_test' created successfully!"; \
+	else \
+		echo "Database 'txnsys_test' already exists."; \
 	fi
 	@if ! command -v goose > /dev/null 2>&1; then \
 		echo ""; \
