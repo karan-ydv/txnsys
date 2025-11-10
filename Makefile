@@ -70,5 +70,3 @@ build:
 	@echo "Building application..."
 	@go build -o bin/txnys cmd/txnys/main.go
 	@echo "Build complete: bin/txnys"
-
-
