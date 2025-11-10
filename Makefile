@@ -61,9 +61,9 @@ test:
 # Run tests with coverage
 test-coverage:
 	@echo "Running tests with coverage..."
-	@go test -coverprofile=coverage.out ./...
-	@go tool cover -html=coverage.out -o coverage.html
-	@echo "Coverage report generated: coverage.html"
+	@cd tests && go test -coverprofile=coverage.out -coverpkg=txnsys/internal/... .
+	@cd tests && go tool cover -html=coverage.out -o coverage.html
+	@echo "Coverage report generated: tests/coverage.html"
 
 # Build the application
 build:
